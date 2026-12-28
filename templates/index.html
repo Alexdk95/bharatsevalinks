@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<link rel="stylesheet" href="/static/style.css?v=stable-5">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b57d0"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<meta name="description" content="Bharat-Seva brings Indian government services, Bihar portals, jobs, learning, AI and everyday online tools together.">
+<meta property="og:title" content="Bharat-Seva | Useful Indian Services in One Place">
+<meta property="og:description" content="A simple directory for government services, jobs, education, AI and daily tools.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Bharat Seva Link","url":"{{ canonical_url }}","description":"Independent public information and digital resources portal"}</script>
+<link rel="canonical" href="{{ canonical_url }}"><link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>भारत सेवा लिंक (Bharat Seva Link) — Useful Services & Digital Resources</title>
+{% if adsense_client_id %}<meta name="google-adsense-account" content="{{ adsense_client_id }}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense_client_id }}" crossorigin="anonymous"></script>{% endif %}
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--glass-bg:rgba(255,255,255,.65);--glass-bg-2:rgba(255,255,255,.42);--glass-border:rgba(255,255,255,.75);--glass-shadow:0 8px 32px rgba(31,38,135,.12);--text:#0f172a;--text-2:#475569;--text-3:#94a3b8;--accent:#0a84ff;--accent-2:#5e5ce6;--radius:20px;--safe-b:env(safe-area-inset-bottom, 0px);--safe-t:env(safe-area-inset-top, 0px)}
+body.dark{--glass-bg:rgba(30,41,59,.7);--glass-bg-2:rgba(30,41,59,.45);--glass-border:rgba(255,255,255,.12);--glass-shadow:0 8px 32px rgba(0,0,0,.45);--text:#f1f5f9;--text-2:#cbd5e1;--text-3:#64748b;--accent:#3b82f6;--accent-2:#818cf8}
+html{scroll-behavior:smooth}
+html,body{height:100%;overscroll-behavior-y:none}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;background:#e8ecf5;color:var(--text);min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased;position:relative;padding-bottom:calc(80px + var(--safe-b));touch-action:manipulation}
+input,textarea,select,button{font-size:16px;font-family:inherit}
+.bg-wrap{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#e0e7ff 0%,#fce7f3 25%,#dbeafe 50%,#e0f2fe 75%,#ede9fe 100%);background-size:400% 400%;animation:gradientMove 20s ease infinite}
+body.dark .bg-wrap{background:linear-gradient(135deg,#0f172a,#1e1b4b,#0c4a6e,#1e293b,#312e81);background-size:400% 400%}
+@keyframes gradientMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+header{position:sticky;top:0;z-index:50;padding:calc(8px + var(--safe-t)) 10px 8px}
+.header-inner{max-width:1200px;margin:0 auto;padding:12px 14px;border-radius:20px;display:flex;flex-direction:column;gap:10px;background:var(--glass-bg);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+.hdr-top{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#0a84ff,#5e5ce6);display:grid;place-items:center;font-size:22px;box-shadow:0 6px 20px rgba(10,132,255,.4);flex-shrink:0}
+.hdr-title{flex:1;min-width:0}
+.hdr-title h1{font-size:1rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-title p{font-size:.7rem;color:var(--text-3);font-weight:600}
+.hdr-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.back-btn{display:none;align-items:center;gap:5px;padding:10px 14px;border-radius:12px;border:1px solid var(--glass-border);background:var(--glass-bg-2);color:var(--text);cursor:pointer;font-size:.85rem;font-weight:700;font-family:inherit}
+.back-btn.show{display:inline-flex}
+.search-bar{display:none;position:relative;animation:slideDown .25s ease}
+.search-bar.show{display:block}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.search-bar svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--text-3);pointer-events:none}
+.search-bar input{width:100%;padding:13px 46px 13px 42px;border-radius:14px;border:1px solid var(--glass-border);background:var(--glass-bg-2);color:var(--text);outline:none}
+.search-close{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-3);cursor:pointer;font-size:1.1rem;padding:8px 10px;border-radius:8px}
+.dash{max-width:1200px;margin:0 auto 12px;display:grid;grid-template-columns:1fr;gap:12px;padding:0 10px}
+.widget{border-radius:var(--radius);padding:16px;background:var(--glass-bg);backdrop-filter:blur(30px) saturate(180%);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+.w-title{font-size:.68rem;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;display:flex;align-items:center;gap:6px;justify-content:space-between}
+.w-title .badge{background:var(--glass-bg-2);padding:3px 9px;border-radius:999px;font-size:.66rem;color:var(--text-2);font-weight:700;text-transform:none;letter-spacing:0}
+.clock-time{font-size:2.4rem;font-weight:800;letter-spacing:-.03em;line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.clock-sec{font-size:1rem;font-weight:700;color:var(--text-3);margin-left:4px}
+.clock-date{font-size:.85rem;color:var(--text-2);margin-top:8px;font-weight:600}
+.clock-day{font-size:.72rem;color:var(--accent);margin-top:4px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.todo-input-wrap{display:flex;gap:6px;margin-bottom:10px}
+.todo-input-wrap input{flex:1;padding:11px 12px;border-radius:11px;border:1px solid var(--glass-border);background:var(--glass-bg-2);color:var(--text);outline:none;min-width:0}
+.todo-input-wrap button{padding:11px 16px;border-radius:11px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:800;cursor:pointer;font-size:1rem}
+.todo-list{list-style:none;max-height:220px;overflow-y:auto}
+.todo-item{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:10px;margin-bottom:6px;background:var(--glass-bg-2);border:1px solid var(--glass-border);min-height:44px}
+.todo-item input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.todo-item span{flex:1;font-size:.88rem;word-break:break-word}
+.todo-item.done span{text-decoration:line-through;opacity:.55}
+.todo-item .del{background:none;border:none;color:var(--text-3);cursor:pointer;font-size:1.2rem;padding:6px 10px;border-radius:8px;font-weight:700}
+.todo-empty{text-align:center;padding:14px;color:var(--text-3);font-size:.82rem;font-style:italic}
+.notes-area{width:100%;min-height:140px;padding:13px;border-radius:12px;border:1px solid var(--glass-border);background:var(--glass-bg-2);color:var(--text);font-family:inherit;outline:none;resize:vertical;line-height:1.6}
+.notes-info{font-size:.7rem;color:var(--text-3);margin-top:6px;display:flex;justify-content:space-between;align-items:center}
+.section-title{max-width:1200px;margin:8px auto 10px;padding:0 14px}
+.section-title h2{font-size:1rem;font-weight:800;margin-bottom:3px}
+.section-title p{font-size:.72rem;color:var(--text-3)}
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 10px;max-width:1200px;margin:0 auto 20px}
+@media(min-width:640px){.cat-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.cat-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1200px){.cat-grid{grid-template-columns:repeat(5,1fr)}}
+.cat-card{border-radius:18px;padding:16px 10px;cursor:pointer;user-select:none;background:var(--glass-bg);backdrop-filter:blur(30px) saturate(180%);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);transition:transform .15s;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-height:130px;justify-content:center}
+.cat-card:active{transform:scale(.95)}
+.cat-card .c-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--glass-bg-2);border:1px solid var(--glass-border)}
+.cat-card .c-title{font-size:.82rem;font-weight:800;line-height:1.22;padding:0 2px}
+.cat-card .c-sub{font-size:.66rem;color:var(--text-3);line-height:1.2;padding:0 2px}
+.cat-card .c-count{font-size:.62rem;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--glass-bg-2);border:1px solid var(--glass-border);color:var(--text-2);margin-top:2px}
+#detailView{display:none;max-width:1200px;margin:0 auto;padding:0 10px 30px}
+#detailView.show{display:block;animation:fadeInUp .3s}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.detail-box{border-radius:var(--radius);padding:16px;background:var(--glass-bg);backdrop-filter:blur(30px) saturate(180%);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+.detail-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--glass-border);flex-wrap:wrap}
+.detail-icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--glass-bg-2);border:1px solid var(--glass-border);flex-shrink:0}
+.detail-info{flex:1;min-width:0}
+.detail-info h2{font-size:1.08rem;font-weight:800;margin-bottom:3px}
+.detail-info p{font-size:.74rem;color:var(--text-3)}
+.detail-head .btn{width:100%!important;justify-content:center;margin-top:4px}
+@media(min-width:520px){.detail-head .btn{width:auto!important;margin-top:0}}
+.items{display:grid;gap:8px;grid-template-columns:1fr}
+@media(min-width:480px){.items{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.items{grid-template-columns:repeat(3,1fr)}}
+.btn{display:flex;align-items:center;gap:9px;padding:14px;border-radius:14px;background:var(--glass-bg-2);border:1px solid var(--glass-border);color:var(--text);text-decoration:none;font-size:.86rem;font-weight:600;transition:transform .15s;cursor:pointer;line-height:1.3;min-height:52px}
+.btn-arrow{margin-left:auto;font-size:.85rem;color:var(--text-3);flex-shrink:0}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:80;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px calc(6px + var(--safe-b));background:rgba(255,255,255,.85);backdrop-filter:blur(30px) saturate(180%);border-top:1px solid rgba(255,255,255,.7);box-shadow:0 -6px 24px rgba(31,38,135,.08);gap:4px}
+body.dark .bottom-nav{background:rgba(15,23,42,.85);border-top-color:rgba(255,255,255,.1)}
+.bn-btn{border:none;background:none;color:var(--text-2);cursor:pointer;padding:6px 4px;border-radius:12px;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.62rem;font-weight:800;transition:color .2s,background .2s,transform .15s;min-height:52px;justify-content:center}
+.bn-btn .bn-icon{font-size:1.35rem;line-height:1}
+.bn-btn.active{color:var(--accent);background:rgba(10,132,255,.12)}
+.bn-btn.spinning .bn-icon{display:inline-block;animation:spin .8s ease}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+#topBtn{position:fixed;right:14px;bottom:calc(84px + var(--safe-b));width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border:none;font-size:1.25rem;cursor:pointer;box-shadow:0 10px 26px rgba(10,132,255,.45);transition:opacity .3s;opacity:0;pointer-events:none;z-index:60;display:grid;place-items:center}
+#topBtn.show{opacity:1;pointer-events:auto}
+footer{text-align:center;padding:18px 16px 8px;color:var(--text-3);font-size:.74rem;line-height:1.7}
+.toast{position:fixed;bottom:calc(96px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(20px);padding:12px 20px;border-radius:14px;background:var(--glass-bg);color:var(--text);backdrop-filter:blur(30px);border:1px solid var(--glass-border);font-size:.86rem;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:100;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<link rel="stylesheet" href="/static/mobile.css?v=stable-5">
+</head>
+<body>
+<div class="bg-wrap"></div>
+<header>
+  <div class="header-inner">
+    <div class="hdr-top">
+      <div class="logo">🇮🇳</div>
+      <div class="hdr-title">
+        <h1>भारत सेवा लिंक</h1>
+        <p>Bharat Seva Link</p>
+      </div>
+      <div class="hdr-actions">
+        <button class="back-btn" id="backBtn">← वापस</button>
+        <button class="header-search-button" type="button" aria-label="सेवा खोजें" onclick="document.getElementById('bnSearch').click()">⌕</button>
+        {% include 'home_menu.html' %}
+      </div>
+    </div>
+    <div class="search-bar" id="searchBar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="searchInput" aria-label="सेवा खोजें" placeholder="सेवा खोजें — Aadhaar, PAN…" autocomplete="off" enterkeyhint="search" spellcheck="false">
+      <button type="button" class="search-close" id="searchClose" aria-label="खोज बंद करें">✕</button>
+    </div>
+  </div>
+</header>
+
+<div id="homeView">
+  <div class="dash">
+    <div class="widget">
+      <div class="w-title">🕐 लाइव समय <span class="badge" id="tzBadge">IST</span></div>
+      <div><span class="clock-time" id="clockTime">--:--</span><span class="clock-sec" id="clockSec">:--</span></div>
+      <div class="clock-date" id="clockDate">--</div>
+      <div class="clock-day" id="clockDay">--</div>
+    </div>
+    <div class="widget">
+      <div class="w-title">✅ कार्य सूची <span class="badge" id="todoCount">0/0</span></div>
+      <div class="todo-input-wrap">
+        <input type="text" id="todoInput" placeholder="नया कार्य..." maxlength="100">
+        <button id="todoAdd">+</button>
+      </div>
+      <ul class="todo-list" id="todoList"></ul>
+      <div class="todo-empty" id="todoEmpty">कोई कार्य नहीं</div>
+    </div>
+    <div class="widget">
+      <div class="w-title">📝 तुरंत नोट <span class="badge" id="notesStatus">Auto-save</span></div>
+      <textarea class="notes-area" id="notesArea" placeholder="यहाँ लिखें..."></textarea>
+      <div class="notes-info">
+        <span id="notesChars">0 chars</span>
+        <button onclick="clearNotes()" style="background:none;border:none;color:var(--text-3);cursor:pointer">🗑️ साफ़</button>
+      </div>
+    </div>
+  </div>
+  {% if latest_posts %}
+  <section class="personal-tools public-latest-posts">
+    <div class="personal-head"><div><h2>📰 Latest Updates</h2><p>Portal par publish ki gayi recent information.</p></div><a class="latest-more" href="/posts">Sabhi updates →</a></div>
+    <div class="latest-post-grid">{% for post in latest_posts %}<article class="latest-post-card"><small>{{ post.category or 'Update' }}</small><h3><a href="/posts/{{ post.slug }}">{{ post.title }}</a></h3><p>{{ post.summary or post.content[:150] }}</p><a class="latest-read" href="/posts/{{ post.slug }}">Read update →</a></article>{% endfor %}</div>
+  </section>
+  {% endif %}
+  {% if adsense_client_id and adsense_home_slot %}
+  <div class="public-ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="{{ adsense_client_id }}" data-ad-slot="{{ adsense_home_slot }}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+  {% endif %}
+  <section class="personal-tools" id="noticeTools">
+    <div class="personal-head"><div><h2>📢 Latest Updates के लिए Official Notice Boards</h2><p>नौकरी, परीक्षा और सरकारी घोषणाएँ सीधे जारी करने वाली वेबसाइट पर देखें।</p></div></div>
+    <div class="notice-chips"><a href="https://www.ncs.gov.in" target="_blank" rel="noopener">National Career Service ↗</a><a href="https://www.ncs.gov.in/job-seeker/Pages/default.aspx" target="_blank" rel="noopener">Job Search ↗</a><a href="https://bpsc.bihar.gov.in" target="_blank" rel="noopener">BPSC Notices ↗</a><a href="https://csbc.bihar.gov.in" target="_blank" rel="noopener">Bihar Police ↗</a><a href="https://nta.ac.in" target="_blank" rel="noopener">NTA Notices ↗</a><a href="https://upsc.gov.in" target="_blank" rel="noopener">UPSC Updates ↗</a></div>
+  </section>
+  <section class="personal-tools" id="personalTools">
+    <div class="personal-head"><div><h2>आपके काम की जगह</h2><p>जो सेवाएँ आप अक्सर खोलते हैं, वे यहीं मिलेंगी।</p></div><span class="live-note">आपके डिवाइस पर सेव</span></div>
+    <div class="personal-grid"><div class="personal-panel"><h3>⭐ पसंदीदा</h3><div id="favoriteLinks" class="mini-links"><p class="muted">अभी कोई पसंदीदा लिंक नहीं।</p></div></div><div class="personal-panel"><h3>🕘 हाल में खोले गए</h3><div id="recentLinks" class="mini-links"><p class="muted">लिंक खोलने पर यहाँ दिखेंगे।</p></div></div><div class="personal-panel"><h3>🔥 लोकप्रिय लिंक</h3><div id="trendingLinks" class="mini-links"><p class="muted">लोकप्रियता डेटा लोड हो रहा है…</p></div></div></div>
+  </section>
+  <div class="section-title">
+    <h2>📂 सेवा श्रेणियाँ</h2>
+    <p>किसी भी श्रेणी पर टैप करें</p>
+  </div>
+  <div class="cat-grid" id="catGrid"></div>
+</div>
+
+<div id="detailView"><div class="detail-box" id="detailBox"></div></div>
+<button id="topBtn">↑</button>
+<div class="toast" id="toast"></div>
+<footer class="home-footer"><strong>Bharat Seva Link</strong><p>Useful public information and digital resources in one place.</p><div class="home-footer-links"><a href="/">Home</a><a href="/posts">Updates</a><a href="/about">About</a><a href="/editorial-policy">Editorial Policy</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/disclaimer">Disclaimer</a><a href="/terms">Terms</a><a href="/report-link">Report Link</a></div><small>Independent information portal. Not affiliated with a government department.</small><small>© {{ current_year }} Bharat Seva Link</small></footer>
+
+<nav class="bottom-nav">
+  <button class="bn-btn" id="bnHome"><span class="bn-icon">🏠</span><span>होम</span></button>
+  <button class="bn-btn" id="bnSearch"><span class="bn-icon">🔍</span><span>खोज</span></button>
+  <button class="bn-btn" id="bnRefresh"><span class="bn-icon">🔄</span><span>रिफ्रेश</span></button>
+  <button class="bn-btn" id="bnTheme"><span class="bn-icon">🌙</span><span>डार्क</span></button>
+</nav>
+
+<script>
+let DATA=[],currentCatId=null;
+const catGrid=document.getElementById('catGrid'),homeView=document.getElementById('homeView'),detailView=document.getElementById('detailView'),detailBox=document.getElementById('detailBox'),backBtn=document.getElementById('backBtn'),searchBar=document.getElementById('searchBar'),searchInput=document.getElementById('searchInput'),searchClose=document.getElementById('searchClose'),bnHome=document.getElementById('bnHome'),bnSearch=document.getElementById('bnSearch'),bnRefresh=document.getElementById('bnRefresh'),bnTheme=document.getElementById('bnTheme');
+const colorMap={red:'#ef4444',blue:'#3b82f6',green:'#10b981',purple:'#8b5cf6',amber:'#f59e0b',pink:'#ec4899',cyan:'#06b6d4',indigo:'#6366f1',teal:'#14b8a6',orange:'#f97316',rose:'#f43f5e',violet:'#a855f7',lime:'#84cc16',slate:'#64748b',emerald:'#059669',sky:'#0ea5e9'};
+const st=document.createElement('style');st.textContent=Object.entries(colorMap).map(([k,v])=>`:root{--c-${k}:${v}}`).join('');document.head.appendChild(st);
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+let dataRequest = null, routeRestored = false;
+async function loadData(){
+  if(dataRequest)return dataRequest;
+  if(!DATA.length){try{const cached=JSON.parse(localStorage.getItem('bsp:directory-v1')||'null');if(cached&&Array.isArray(cached.data)&&Date.now()-cached.time<86400000){DATA=cached.data;buildGrid();syncRoute(!routeRestored);routeRestored=true;}}catch(_){}}
+  if(!DATA.length)catGrid.innerHTML='<p class="directory-status" role="status">सेवाएँ लोड हो रही हैं…</p>';
+  dataRequest=(async()=>{
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+    try{
+      const r=await fetch('/api/categories',{signal:controller.signal});if(!r.ok)throw new Error('Directory unavailable');
+      const d=await r.json();if(!Array.isArray(d)||!d.length)throw new Error('Empty directory');
+      DATA=d;try{localStorage.setItem('bsp:directory-v1',JSON.stringify({time:Date.now(),data:d}))}catch(_){}
+      buildGrid();syncRoute(!routeRestored);routeRestored=true;document.dispatchEvent(new Event('directory:ready'));
+    }catch(_){
+      if(DATA.length)showToast('सेव की गई सूची दिख रही है — कनेक्शन जाँचें');
+      else{catGrid.innerHTML='<div class="directory-status" role="status">सेवाएँ लोड नहीं हुईं। <button type="button" onclick="loadData()">फिर कोशिश करें</button></div>';showToast('कनेक्शन जाँचकर फिर कोशिश करें')}
+    }finally{clearTimeout(timer);dataRequest=null}
+  })();return dataRequest;
+}
+function buildGrid(){
+  const fragment=document.createDocumentFragment();
+  DATA.forEach(sec=>{const c=document.createElement('button');c.type='button';c.className='cat-card';c.dataset.categoryId=sec.id;
+    c.innerHTML=`<span class="c-icon">${esc(sec.icon||'📁')}</span><span class="c-title">${esc(sec.title)}</span><span class="c-sub">${esc(sec.sub||'')}</span><span class="c-count">${(sec.items||[]).length} सेवाएँ</span>`;
+    c.onclick=()=>openCategory(sec.id);fragment.appendChild(c)});catGrid.replaceChildren(fragment);
+}
+function renderDetail(sec){const itemsHTML=(sec.items||[]).map(([name,url])=>`<div class="service-row"><a class="btn" href="${esc(url)}" ${url.startsWith('tel:')?'':'target="_blank" rel="noopener noreferrer"'}><span>${esc(name)}</span><span class="btn-arrow">${url.startsWith('tel:')?'📞':'→'}</span></a></div>`).join('');const mainSite=sec.site||(sec.items&&sec.items[0]?sec.items[0][1]:'#');detailBox.innerHTML=`<div class="detail-head"><div class="detail-icon">${esc(sec.icon||'📁')}</div><div class="detail-info"><h2>${esc(sec.title)}</h2><p>${esc(sec.sub||'')}</p></div><a class="btn" href="${esc(mainSite)}" ${mainSite.startsWith('tel:')?'':'target="_blank" rel="noopener noreferrer"'}>🔗 मुख्य पोर्टल</a></div><div class="items">${itemsHTML||'<p>कोई सेवा नहीं</p>'}</div>`;document.dispatchEvent(new Event('detail:render'))}
+// One owner for history and scroll. Never push a new entry from popstate.
+history.scrollRestoration='manual';
+function routeId(){try{return location.hash.startsWith('#category-')?decodeURIComponent(location.hash.slice(10)):null}catch(_){return null}}
+function initialRoute(){return{bsp:true,id:routeId(),search:false,y:0,homeY:0,canBack:false}}
+if(!history.state?.bsp)history.replaceState(initialRoute(),'',location.href);
+let homeScroll=history.state.homeY||0;
+function rememberScroll(){const state=history.state;if(state?.bsp)history.replaceState({...state,y:window.scrollY,homeY:currentCatId?homeScroll:window.scrollY},'',location.href)}
+function scrollInstant(y){window.scrollTo({top:Math.max(0,y||0),behavior:'instant'})}
+function syncRoute(restore=false){
+  const state=history.state?.bsp?history.state:initialRoute(),id=routeId(),sec=DATA.find(c=>c.id===id);
+  if(id&&!DATA.length)return;
+  homeScroll=state.homeY||0;
+  if(sec){if(currentCatId!==id||!detailBox.children.length)renderDetail(sec);currentCatId=id;homeView.style.display='none';detailView.classList.add('show');backBtn.classList.add('show')}
+  else{currentCatId=null;homeView.style.display='block';detailView.classList.remove('show');backBtn.classList.remove('show')}
+  const wasOpen=searchBar.classList.contains('show');
+  searchBar.classList.toggle('show',!!state.search);bnSearch.classList.toggle('active',!!state.search);
+  if(wasOpen&&!state.search)clearSearch();
+  if(restore)requestAnimationFrame(()=>scrollInstant(state.y));
+}
+function openCategory(id){
+  if(currentCatId===id||!DATA.some(c=>c.id===id))return;
+  rememberScroll();if(!currentCatId)homeScroll=window.scrollY;
+  history.pushState({bsp:true,id,search:false,y:0,homeY:homeScroll,canBack:true},'','#category-'+encodeURIComponent(id));syncRoute(true);
+}
+function goBack(){if(history.state?.canBack)history.back();else{history.replaceState({bsp:true,id:null,search:false,y:homeScroll,homeY:homeScroll,canBack:false},'',location.pathname+location.search);syncRoute(true)}}
+backBtn.onclick=goBack;
+window.addEventListener('popstate',()=>syncRoute(true));
+window.addEventListener('hashchange',()=>{if(!history.state?.bsp)history.replaceState(initialRoute(),'',location.href);syncRoute(true)});
+let scrollSaveTimer;
+window.addEventListener('scroll',()=>{clearTimeout(scrollSaveTimer);scrollSaveTimer=setTimeout(rememberScroll,150)},{passive:true});
+window.addEventListener('pagehide',()=>{clearTimeout(scrollSaveTimer);rememberScroll()});
+window.addEventListener('pageshow',e=>{if(e.persisted)syncRoute(true)});
+bnRefresh.onclick=()=>{rememberScroll();location.reload()};
+bnHome.onclick=()=>{if(searchBar.classList.contains('show')){goBack();return}if(currentCatId){goBack();return}scrollInstant(0)};
+function clearSearch(){searchInput.blur();searchInput.value='';searchInput.dispatchEvent(new Event('input'))}
+function closeSearch(){if(searchBar.classList.contains('show'))goBack()}
+bnSearch.onclick=()=>{
+  if(searchBar.classList.contains('show')){closeSearch();return}
+  rememberScroll();history.pushState({...history.state,search:true,canBack:true},'',location.href);syncRoute();
+  searchInput.focus({preventScroll:true});
+};
+searchClose.onclick=closeSearch;
+/* unified search now handled in features.js (no category-grid filtering) */
+let saved;try{saved=localStorage.getItem('theme')}catch(_){}if(saved==='dark'||(!saved&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.body.classList.add('dark');
+function upTheme(){const d=document.body.classList.contains('dark');bnTheme.querySelector('.bn-icon').textContent=d?'☀️':'🌙';bnTheme.querySelector('span:last-child').textContent=d?'लाइट':'डार्क'}
+bnTheme.onclick=()=>{document.body.classList.toggle('dark');try{localStorage.setItem('theme',document.body.classList.contains('dark')?'dark':'light')}catch(_){};upTheme()};upTheme();
+const topBtn=document.getElementById('topBtn');window.addEventListener('scroll',()=>topBtn.classList.toggle('show',window.scrollY>400),{passive:true});topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+const toast=document.getElementById('toast');let toastTimer;function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200)}
+const M=['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'],D=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+function updateClock(){const n=new Date();let h=n.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;document.getElementById('clockTime').textContent=`${String(h).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`;document.getElementById('clockSec').textContent=`:${String(n.getSeconds()).padStart(2,'0')} ${ap}`;document.getElementById('clockDate').textContent=`${n.getDate()} ${M[n.getMonth()]} ${n.getFullYear()}`;document.getElementById('clockDay').textContent=D[n.getDay()];const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;document.getElementById('tzBadge').textContent=tz.split('/').pop().replace('_',' ')}
+updateClock();setInterval(()=>{if(!document.hidden)updateClock()},1000);
+let todos=[];try{todos=JSON.parse(localStorage.getItem('todos')||'[]')}catch(e){todos=[]}
+if(!Array.isArray(todos))todos=[];todos=todos.filter(t=>t&&typeof t.text==='string');
+function renderTodos(){const l=document.getElementById('todoList'),e=document.getElementById('todoEmpty'),c=document.getElementById('todoCount');l.innerHTML='';if(!todos.length){e.style.display='block';c.textContent='0/0';return}e.style.display='none';c.textContent=`${todos.filter(t=>t.done).length}/${todos.length}`;todos.forEach((t,i)=>{const li=document.createElement('li');li.className='todo-item'+(t.done?' done':'');li.innerHTML=`<input type="checkbox" ${t.done?'checked':''}><span>${esc(t.text)}</span><button class="del">✕</button>`;li.querySelector('input').onchange=()=>{todos[i].done=!todos[i].done;saveTodos();renderTodos()};li.querySelector('.del').onclick=()=>{todos.splice(i,1);saveTodos();renderTodos()};l.appendChild(li)})}
+function saveTodos(){try{localStorage.setItem('todos',JSON.stringify(todos))}catch(e){}}
+document.getElementById('todoAdd').onclick=()=>{const i=document.getElementById('todoInput');if(!i.value.trim())return;todos.unshift({text:i.value.trim(),done:false});i.value='';saveTodos();renderTodos()};
+document.getElementById('todoInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('todoAdd').click()});renderTodos();
+const notesArea=document.getElementById('notesArea'),notesChars=document.getElementById('notesChars'),notesStatus=document.getElementById('notesStatus');try{notesArea.value=localStorage.getItem('notes')||''}catch(e){}notesChars.textContent=`${notesArea.value.length} chars`;let nT;
+notesArea.addEventListener('input',()=>{notesChars.textContent=`${notesArea.value.length} chars`;notesStatus.textContent='सेव हो रहा है...';clearTimeout(nT);nT=setTimeout(()=>{try{localStorage.setItem('notes',notesArea.value)}catch(e){}notesStatus.textContent='✅ सेव';setTimeout(()=>notesStatus.textContent='Auto-save',1500)},500)});
+function clearNotes(){if(confirm('नोट साफ़ करें?')){notesArea.value='';try{localStorage.removeItem('notes')}catch(e){}notesChars.textContent='0 chars'}}
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();bnSearch.click()}if(e.key==='Escape'){if(searchBar.classList.contains('show'))searchClose.click();else if(detailView.classList.contains('show'))goBack()}});
+loadData();
+</script>
+<script src="/static/features.js?v=stable-5" defer></script>
+<script src="/static/script.js?v=stable-5" defer></script>
+{% if adsense_client_id and adsense_home_slot %}<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>{% endif %}
+</body>
+</html>

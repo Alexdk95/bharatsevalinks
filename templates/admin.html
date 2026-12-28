@@ -1,0 +1,568 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Admin Dashboard — Bharat Seva</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:none}
+body{background:linear-gradient(135deg,#0f172a,#1e1b4b);color:#f1f5f9;min-height:100vh;padding:12px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.wrap{max-width:1100px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;background:rgba(30,41,59,.7);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.top h1{font-size:1.05rem;line-height:1.2}
+.top .actions{display:flex;gap:6px;flex-wrap:wrap}
+.btn{padding:10px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-size:.82rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:transform .15s;min-height:42px;font-family:inherit}
+.btn:active{transform:scale(.96)}
+.btn.red{background:linear-gradient(135deg,#ef4444,#dc2626);border-color:transparent}
+.btn.green{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent}
+.btn.blue{background:linear-gradient(135deg,#3b82f6,#6366f1);border-color:transparent}
+.btn.cyan{background:linear-gradient(135deg,#06b6d4,#3b82f6);border-color:transparent}
+.btn.gray{background:rgba(148,163,184,.2);color:#cbd5e1}
+.btn.small{padding:7px 11px;font-size:.74rem;min-height:36px}
+.btn.cyan.spinning{animation:spin .8s ease}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.mongo-live{display:flex;align-items:center;gap:7px;padding:10px 14px;border-radius:11px;font-weight:700;font-size:.82rem;border:1px solid transparent}
+.mongo-live.connected{background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(5,150,105,.15));border-color:rgba(16,185,129,.4);color:#34d399}
+.mongo-live.disconnected{background:linear-gradient(135deg,rgba(239,68,68,.15),rgba(220,38,38,.15));border-color:rgba(239,68,68,.4);color:#f87171}
+.mongo-dot{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulseGreen 2s infinite;flex-shrink:0}
+.mongo-live.disconnected .mongo-dot{background:#f87171;animation:pulseRed 1s infinite}
+@keyframes pulseGreen{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+@keyframes pulseRed{0%{box-shadow:0 0 0 0 rgba(248,113,113,.7)}70%{box-shadow:0 0 0 10px rgba(248,113,113,0)}100%{box-shadow:0 0 0 0 rgba(248,113,113,0)}}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(30,41,59,.7);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;text-align:center}
+.stat .num{font-size:1.6rem;font-weight:800;background:linear-gradient(135deg,#60a5fa,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{font-size:.65rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-top:3px;font-weight:800}
+.panel{background:rgba(30,41,59,.7);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px;margin-bottom:14px}
+.panel h2{font-size:.92rem;margin-bottom:12px;color:#cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.hint{font-size:.72rem;color:#94a3b8;font-weight:500;margin-bottom:12px;line-height:1.55;padding:9px 12px;background:rgba(59,130,246,.08);border-left:3px solid #3b82f6;border-radius:8px}
+
+.cat-btn-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+@media(min-width:520px){.cat-btn-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
+.cat-btn-wrap{position:relative;display:flex}
+.cat-btn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:38px 8px 14px;border-radius:14px;background:rgba(15,23,42,.5);border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:transform .15s;text-align:center;text-decoration:none;color:#f1f5f9;min-height:130px;justify-content:center;flex:1}
+.cat-btn:active{transform:scale(.96)}
+.cat-btn .cb-icon{font-size:1.7rem}
+.cat-btn .cb-title{font-size:.78rem;font-weight:800;line-height:1.2}
+.cat-btn .cb-count{font-size:.62rem;color:#94a3b8}
+.cat-pos-input{position:absolute;top:6px;left:6px;z-index:3;width:52px;height:30px;padding:0 4px;border-radius:8px;border:1px solid rgba(59,130,246,.6);background:rgba(59,130,246,.9);color:#fff;font-size:.82rem;font-weight:900;text-align:center;font-family:inherit;outline:none;-moz-appearance:textfield}
+.cat-pos-input:focus{background:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.35)}
+.cat-pos-input::-webkit-outer-spin-button,.cat-pos-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.cat-btn-tools{position:absolute;top:6px;right:6px;display:flex;flex-direction:column;gap:4px;z-index:2}
+.mv-btn{width:30px;height:30px;padding:0;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(15,23,42,.92);color:#fff;cursor:pointer;font-size:.85rem;display:grid;place-items:center;font-family:inherit}
+.mv-btn:hover:not(:disabled){background:#3b82f6;border-color:transparent}
+.mv-btn:disabled{opacity:.22;cursor:not-allowed}
+
+.audit-list{max-height:320px;overflow-y:auto}
+.audit-item{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(15,23,42,.4);border:1px solid rgba(255,255,255,.06);margin-bottom:6px;font-size:.76rem}
+.audit-icon{font-size:1.1rem}
+.audit-main{min-width:0}
+.audit-action{font-weight:800;color:#e2e8f0;margin-bottom:2px;font-family:monospace;font-size:.74rem}
+.audit-meta{font-size:.66rem;color:#64748b;font-family:monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.field-row{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:12px}
+.field-row label{display:block;font-size:.72rem;font-weight:800;color:#94a3b8;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.field-row .input-wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.field-row input,.field-row select{flex:1;padding:12px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.15);background:rgba(15,23,42,.6);color:#fff;font-size:16px;outline:none;width:100%;min-width:0;font-family:inherit}
+.field-row input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.2)}
+.field-row .save-btn{padding:12px 16px;border-radius:11px;border:none;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;cursor:pointer;font-size:.84rem;white-space:nowrap;min-height:44px;font-family:inherit}
+
+.svc-item{display:grid;grid-template-columns:auto 1fr;gap:8px;margin-bottom:8px;padding:10px;border-radius:12px;background:rgba(15,23,42,.4);border:1px solid rgba(255,255,255,.08);align-items:center}
+.svc-pos-wrap{display:flex;flex-direction:column;align-items:center;gap:3px}
+.svc-pos-input{width:48px;height:34px;padding:0 2px;border-radius:8px;border:1px solid rgba(59,130,246,.6);background:rgba(59,130,246,.9);color:#fff;font-size:.82rem;font-weight:900;text-align:center;font-family:inherit;outline:none;-moz-appearance:textfield}
+.svc-pos-input:focus{background:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.35)}
+.svc-pos-input::-webkit-outer-spin-button,.svc-pos-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.svc-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.svc-body input{padding:11px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(15,23,42,.7);color:#fff;font-size:16px;outline:none;width:100%;font-family:inherit}
+.svc-body input:focus{border-color:#3b82f6}
+.svc-actions{display:flex;gap:5px;flex-wrap:wrap}
+.svc-mini{padding:10px 11px;border-radius:9px;border:none;color:#fff;font-weight:800;cursor:pointer;font-size:.82rem;font-family:inherit;min-width:42px;min-height:42px;display:grid;place-items:center}
+.svc-mini:disabled{opacity:.25;cursor:not-allowed}
+.svc-mini.mv{background:linear-gradient(135deg,#6366f1,#4f46e5)}
+.svc-mini.save-mini{background:#10b981}
+.svc-mini.del-mini{background:#ef4444}
+@media(min-width:640px){.svc-item{grid-template-columns:auto 1fr 1fr auto}.svc-body{display:contents}}
+.add-svc-row{display:grid;grid-template-columns:1fr;gap:8px;padding:14px;background:rgba(59,130,246,.1);border:1px dashed rgba(59,130,246,.4);border-radius:12px;margin-top:14px}
+@media(min-width:600px){.add-svc-row{grid-template-columns:1fr 1fr auto}}
+.add-svc-row input{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(15,23,42,.6);color:#fff;font-size:16px;outline:none;font-family:inherit}
+.add-svc-row button{padding:12px 18px;border-radius:10px;border:none;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;cursor:pointer;font-size:.86rem;font-family:inherit}
+.danger-zone{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:flex-end}
+.empty{text-align:center;padding:26px;color:#64748b;font-style:italic}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);padding:12px 20px;border-radius:12px;background:#10b981;color:#fff;font-weight:800;font-size:.86rem;opacity:0;transition:all .3s;z-index:100;box-shadow:0 10px 40px rgba(16,185,129,.5);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:#ef4444;box-shadow:0 10px 40px rgba(239,68,68,.5)}
+</style><link rel="stylesheet" href="/static/style.css">
+</head><body>
+<div class="wrap">
+
+  <div id="page-dashboard">
+    <div class="top">
+      <h1>🔐 Admin Dashboard</h1>
+      <div class="actions">
+        <div class="mongo-live connected" id="mongoStatus">
+          <span class="mongo-dot"></span>
+          <span id="mongoText">🟢 MongoDB</span>
+        </div>
+        <button class="btn cyan" id="refreshBtn" onclick="refreshAll()">🔄</button>
+        <!-- 🔧 नया बटन जोड़ा गया है: New Category के लिए -->
+        <a class="btn green" href="/admin/categories/new">➕ New</a>
+        <button class="btn blue" onclick="openPwModal()">🔑 Password</button>
+        <a class="btn" href="/" target="_blank">🌐 Site</a><a class="btn" href="#postManagerPanel">📰 Posts</a><a class="btn" href="#publicInboxPanel">📨 Inbox</a>
+        <a class="btn red" href="/admin/logout">🚪 Logout</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num" id="statOnline">0</div><div class="lbl">🟢 Online</div></div>
+      <div class="stat"><div class="num" id="statVisits">0</div><div class="lbl">👥 Total Visits</div></div>
+      <div class="stat"><div class="num" id="statTodayVisits">0</div><div class="lbl">📅 Today Unique Users</div></div>
+      <div class="stat"><div class="num" id="statCats">0</div><div class="lbl">📂 Categories</div></div>
+      <div class="stat"><div class="num" id="statSvcs">0</div><div class="lbl">🔗 Services</div></div>
+    </div>
+
+    <div class="panel">
+      <h2>🔥 सबसे ज़्यादा खोली गई वेबसाइटें</h2>
+      <div class="hint">यह सूची वेबसाइट के अपने click counter पर आधारित है; किसी visitor का निजी browsing data यहाँ नहीं दिखाया जाता।</div>
+      <div id="popularLinks" class="audit-list"><div class="empty">डेटा लोड हो रहा है…</div></div>
+    </div>
+
+    <div class="panel">
+      <h2>📝 Recent Activity (Audit Log)</h2>
+      <div class="hint">Har admin action yahan log hota hai — IP, timestamp, aur details ke saath</div>
+      <div class="audit-list" id="auditList"></div>
+    </div>
+
+    <div class="panel">
+      <h2>
+        <span>📂 Categories</span>
+        <a class="btn green small" href="/admin/categories/new">➕ Add New</a>
+      </h2>
+      <div class="hint">💡 <strong>Number box</strong> me naya position daal ke <strong>Enter</strong> — usi jagah chala jayega. Ya <strong>⬆️ ⬇️</strong> se step-by-step.</div>
+      <div class="cat-btn-grid" id="catBtnGrid"></div>
+    </div>
+  </div>
+
+  <div id="page-edit" style="display:none">
+    <div class="top">
+      <h1 id="editTitle">✏️ Edit</h1>
+      <div class="actions">
+        <div class="mongo-live connected" id="mongoStatus2">
+          <span class="mongo-dot"></span>
+          <span id="mongoText2">🟢 MongoDB</span>
+        </div>
+        <a class="btn" href="/admin">← Back</a>
+      </div>
+    </div>
+    <div id="editPanel"></div>
+  </div>
+
+  <div id="page-new" style="display:none">
+    <div class="top">
+      <h1>➕ New Category</h1>
+      <div class="actions"><a class="btn" href="/admin">← Back</a></div>
+    </div>
+    <div class="panel">
+      <div class="field-row"><label>ID (english, no space)</label><div class="input-wrap"><input id="newId" placeholder="e.g. mycat"></div></div>
+      <div class="field-row"><label>Icon (emoji)</label><div class="input-wrap"><input id="newIcon" placeholder="e.g. 🚀"></div></div>
+      <div class="field-row"><label>Color</label><div class="input-wrap">
+        <select id="newColor">
+          <option value="blue">Blue</option><option value="red">Red</option><option value="green">Green</option>
+          <option value="purple">Purple</option><option value="amber">Amber</option><option value="pink">Pink</option>
+          <option value="cyan">Cyan</option><option value="indigo">Indigo</option><option value="teal">Teal</option>
+          <option value="orange">Orange</option><option value="rose">Rose</option><option value="violet">Violet</option>
+          <option value="lime">Lime</option><option value="slate">Slate</option><option value="emerald">Emerald</option>
+          <option value="sky">Sky</option>
+        </select>
+      </div></div>
+      <div class="field-row"><label>Title (Hindi)</label><div class="input-wrap"><input id="newTitle" placeholder="e.g. मेरी सेवा"></div></div>
+      <div class="field-row"><label>Subtitle (English)</label><div class="input-wrap"><input id="newSub" placeholder="e.g. My Services"></div></div>
+      <div class="field-row"><label>Main Portal URL</label><div class="input-wrap"><input id="newSite" placeholder="https://example.com"></div></div>
+      <div class="danger-zone">
+        <a class="btn gray" href="/admin">Cancel</a>
+        <button class="btn green" onclick="createCategory()" style="margin-left:8px">💾 Create</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="pwModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:200;align-items:center;justify-content:center;padding:16px;overflow-y:auto">
+  <div style="width:100%;max-width:440px;background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.6);margin:auto">
+    <h2 style="font-size:1.1rem;margin-bottom:5px">🔑 Change Password</h2>
+    <p style="font-size:.74rem;color:#94a3b8;margin-bottom:18px">पुराना password डालकर नया set करें (PBKDF2-600k)</p>
+    <label style="display:block;font-size:.72rem;font-weight:800;color:#94a3b8;margin-bottom:6px;text-transform:uppercase">OLD PASSWORD</label>
+    <div style="position:relative;margin-bottom:12px">
+      <input type="password" id="pwOld" placeholder="पुराना password" style="width:100%;padding:13px 46px 13px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.15);background:rgba(15,23,42,.7);color:#fff;font-size:16px;outline:none;font-family:inherit">
+      <button type="button" onclick="togglePw('pwOld',this)" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:#94a3b8;font-size:1.05rem;cursor:pointer;padding:8px 10px;border-radius:7px">👁️</button>
+    </div>
+    <label style="display:block;font-size:.72rem;font-weight:800;color:#94a3b8;margin-bottom:6px;text-transform:uppercase">NEW PASSWORD</label>
+    <div style="position:relative;margin-bottom:12px">
+      <input type="password" id="pwNew" placeholder="नया password (min 8)" style="width:100%;padding:13px 46px 13px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.15);background:rgba(15,23,42,.7);color:#fff;font-size:16px;outline:none;font-family:inherit">
+      <button type="button" onclick="togglePw('pwNew',this)" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:#94a3b8;font-size:1.05rem;cursor:pointer;padding:8px 10px;border-radius:7px">👁️</button>
+    </div>
+    <label style="display:block;font-size:.72rem;font-weight:800;color:#94a3b8;margin-bottom:6px;text-transform:uppercase">CONFIRM</label>
+    <div style="position:relative;margin-bottom:16px">
+      <input type="password" id="pwConfirm" placeholder="नया password दोबारा" style="width:100%;padding:13px 46px 13px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.15);background:rgba(15,23,42,.7);color:#fff;font-size:16px;outline:none;font-family:inherit">
+      <button type="button" onclick="togglePw('pwConfirm',this)" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:#94a3b8;font-size:1.05rem;cursor:pointer;padding:8px 10px;border-radius:7px">👁️</button>
+    </div>
+    <div id="pwMsg" style="display:none;padding:10px 14px;border-radius:10px;font-size:.82rem;margin-bottom:14px"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn gray" onclick="closePwModal()">Cancel</button>
+      <button class="btn green" onclick="submitPwChange()">💾 Update</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CSRF='{{ csrf }}';
+let DATA=[];
+let currentEditId=null;
+
+async function api(url, opts={}){
+  opts.headers = Object.assign({}, opts.headers||{}, {'X-CSRF-Token': CSRF});
+  if(opts.body && typeof opts.body === 'object' && !(opts.body instanceof FormData)){
+    opts.headers['Content-Type'] = 'application/json';
+    opts.body = JSON.stringify(opts.body);
+  }
+  return fetch(url, opts);
+}
+
+async function checkMongo(){
+  try{ const r=await api('/api/mongo-status?_='+Date.now(),{cache:'no-store'}); const d=await r.json(); updateMongoUI(d.connected,d.error); return d; }
+  catch(e){ updateMongoUI(false,'Network error'); return {connected:false,error:'Network error'}; }
+}
+function updateMongoUI(connected,error){
+  ['mongoStatus','mongoStatus2'].forEach((id,i)=>{
+    const el=document.getElementById(id),txt=document.getElementById(id.replace('Status','Text'));
+    if(!el||!txt) return;
+    if(connected){ el.className='mongo-live connected'; txt.textContent='🟢 MongoDB'; }
+    else { el.className='mongo-live disconnected'; txt.textContent='🔴 Offline'; el.title=error||''; }
+  });
+}
+
+async function loadAll(){
+  try{ const r=await api('/api/categories?_='+Date.now(),{cache:'no-store'}); DATA=await r.json(); if(!Array.isArray(DATA))DATA=[]; }
+  catch(e){ DATA=[]; }
+  updateCounts(); renderDashboard();
+}
+function updateCounts(){
+  let s=0; DATA.forEach(c=>s+=(c.items||[]).length);
+  const sc=document.getElementById('statCats'),ss=document.getElementById('statSvcs');
+  if(sc) sc.textContent=DATA.length;
+  if(ss) ss.textContent=s;
+}
+
+async function loadAudit(){
+  try{
+    const r=await api('/api/admin/audit?limit=25',{cache:'no-store'});
+    const d=await r.json();
+    const box=document.getElementById('auditList');
+    box.innerHTML='';
+    if(!d.logs || !d.logs.length){
+      box.innerHTML='<div style="text-align:center;color:#64748b;padding:20px;font-style:italic">No activity yet</div>';
+      return;
+    }
+    const ICONS={login_success:'✅',login_failed:'❌',login_locked:'🔒',session_ip_mismatch:'⚠️',category_update:'📝',service_update:'🔗',category_delete:'🗑️',password_change:'🔑',password_change_failed:'🔒',bot_blocked:'🤖',logout:'🚪',login_csrf_fail:'🛡️',login_injection_attempt:'🧹',injection_blocked:'🧹',category_reorder:'↕️',service_reorder:'↕️',service_add:'➕',service_delete:'🗑️'};
+    d.logs.forEach(l=>{
+      const div=document.createElement('div');
+      div.className='audit-item';
+      const icon=ICONS[l.action]||'📌';
+      const ts=(l.ts||'').replace('T',' ').slice(0,19);
+      div.innerHTML=`<div class="audit-icon">${icon}</div><div class="audit-main"><div class="audit-action">${esc(l.action)}${l.target?' → '+esc(l.target):''}</div><div class="audit-meta">${esc(l.ip||'')} • ${esc(ts)}${l.details?' • '+esc(l.details.slice(0,60)):''}</div></div>`;
+      box.appendChild(div);
+    });
+  }catch(e){ console.error(e); }
+}
+
+function renderDashboard(){
+  const grid=document.getElementById('catBtnGrid');
+  if(!grid) return;
+  grid.innerHTML='';
+  const total=DATA.length;
+  if(!total){ grid.innerHTML='<div class="empty">No categories yet</div>'; return; }
+  DATA.forEach((cat,i)=>{
+    const wrap=document.createElement('div');
+    wrap.className='cat-btn-wrap';
+    wrap.innerHTML=`
+      <a class="cat-btn" href="/admin/edit/${cat.id}">
+        <div class="cb-icon">${cat.icon||'📁'}</div>
+        <div class="cb-title">${esc(cat.title)}</div>
+        <div class="cb-count">${(cat.items||[]).length} services</div>
+      </a>
+      <input type="number" class="cat-pos-input" value="${i+1}" min="1" max="${total}" data-old="${i+1}"
+             onkeydown="catPosKey(event,this)" onblur="catPosBlur('${cat.id}',this)" onfocus="this.select()">
+      <div class="cat-btn-tools">
+        <button class="mv-btn" ${i===0?'disabled':''} onclick="moveCat('${cat.id}','up',event)">⬆️</button>
+        <button class="mv-btn" ${i===total-1?'disabled':''} onclick="moveCat('${cat.id}','down',event)">⬇️</button>
+      </div>`;
+    grid.appendChild(wrap);
+  });
+}
+function catPosKey(e,inp){ if(e.key==='Enter'){e.preventDefault();inp.blur()} else if(e.key==='Escape'){inp.value=inp.dataset.old;inp.blur()} }
+async function catPosBlur(id,inp){
+  const total=DATA.length;
+  const oldPos=parseInt(inp.dataset.old),newPos=parseInt(inp.value);
+  if(isNaN(newPos)||newPos<1||newPos>total){ inp.value=oldPos; showToast('⚠️ Number 1 to '+total,true); return; }
+  if(newPos===oldPos) return;
+  try{
+    const r=await api('/api/admin/reorder-category',{method:'POST',body:{id,direction:'position',position:newPos-1}});
+    const d=await r.json();
+    if(d.ok){ await loadAll(); await loadAudit(); showToast('✅ Position #'+newPos); }
+    else showToast('❌ '+(d.error||'Failed'),true);
+  }catch(e){ showToast('❌ Network error',true); }
+}
+async function moveCat(id,dir,event){
+  if(event){event.preventDefault();event.stopPropagation()}
+  try{
+    const r=await api('/api/admin/reorder-category',{method:'POST',body:{id,direction:dir}});
+    const d=await r.json();
+    if(d.ok){ await loadAll(); showToast('✅ Moved '+dir); }
+    else showToast('❌ '+(d.error||'Failed'),true);
+  }catch(e){ showToast('❌ Network error',true); }
+}
+
+async function refreshAll(){
+  const btn=document.getElementById('refreshBtn');
+  if(btn){ btn.classList.add('spinning'); btn.disabled=true; }
+  try{ await checkMongo(); await loadAll(); await loadAudit(); await loadStats(); showToast('✅ Refreshed'); }
+  catch(e){ showToast('❌ Failed',true); }
+  finally{ if(btn){ btn.classList.remove('spinning'); btn.disabled=false; } }
+}
+
+function renderEdit(id){
+  const cat=DATA.find(c=>c.id===id);
+  if(!cat){ location.href='/admin'; return; }
+  document.getElementById('editTitle').textContent='✏️ ' + cat.title;
+  const panel=document.getElementById('editPanel');
+  panel.innerHTML=`
+    <div class="panel">
+      <h2>📝 Category Details</h2>
+      <div class="field-row"><label>ICON</label><div class="input-wrap"><input id="f-icon" value="${esc(cat.icon||'')}"><button class="save-btn" onclick="saveField('icon',document.getElementById('f-icon').value)">💾</button></div></div>
+      <div class="field-row"><label>COLOR</label><div class="input-wrap">
+        <select id="f-color">${['blue','red','green','purple','amber','pink','cyan','indigo','teal','orange','rose','violet','lime','slate','emerald','sky'].map(c=>`<option value="${c}" ${cat.color===c?'selected':''}>${c}</option>`).join('')}</select>
+        <button class="save-btn" onclick="saveField('color',document.getElementById('f-color').value)">💾</button>
+      </div></div>
+      <div class="field-row"><label>TITLE</label><div class="input-wrap"><input id="f-title" value="${esc(cat.title||'')}"><button class="save-btn" onclick="saveField('title',document.getElementById('f-title').value)">💾</button></div></div>
+      <div class="field-row"><label>SUBTITLE</label><div class="input-wrap"><input id="f-sub" value="${esc(cat.sub||'')}"><button class="save-btn" onclick="saveField('sub',document.getElementById('f-sub').value)">💾</button></div></div>
+      <div class="field-row"><label>MAIN PORTAL URL</label><div class="input-wrap"><input id="f-site" value="${esc(cat.site||'')}"><button class="save-btn" onclick="saveField('site',document.getElementById('f-site').value)">💾</button></div></div>
+    </div>
+    <div class="panel">
+      <h2>🔗 Services <span style="font-size:.72rem;color:#64748b;font-weight:500">(${(cat.items||[]).length} items)</span></h2>
+      <div class="hint">💡 <strong>#number box</strong> me naya position daal ke <strong>Enter</strong> — usi jagah chala jayega</div>
+      <div id="svcList"></div>
+      <div class="add-svc-row">
+        <input id="addName" placeholder="New service name">
+        <input id="addUrl" placeholder="URL or tel:123">
+        <button onclick="addService()">➕ Add</button>
+      </div>
+    </div>
+    <div class="panel"><div class="danger-zone"><button class="btn red" onclick="deleteCategory()">🗑️ Delete Category</button></div></div>`;
+  renderServices(cat);
+}
+
+function renderServices(cat){
+  const box=document.getElementById('svcList');
+  box.innerHTML='';
+  const items=cat.items||[], total=items.length;
+  if(!total){ box.innerHTML='<div class="empty">No services yet. Add one below.</div>'; return; }
+  items.forEach((it,si)=>{
+    const row=document.createElement('div');
+    row.className='svc-item';
+    row.innerHTML=`
+      <div class="svc-pos-wrap"><input type="number" class="svc-pos-input" value="${si+1}" min="1" max="${total}" data-old="${si+1}" onkeydown="svcPosKey(event,this)" onblur="svcPosBlur(${si},this)" onfocus="this.select()"></div>
+      <div class="svc-body"><input id="svc-name-${si}" value="${esc(it[0])}" placeholder="Name"><input id="svc-url-${si}" value="${esc(it[1])}" placeholder="URL"></div>
+      <div class="svc-actions">
+        <button class="svc-mini mv" ${si===0?'disabled':''} onclick="moveService(${si},'up',event)">⬆️</button>
+        <button class="svc-mini mv" ${si===total-1?'disabled':''} onclick="moveService(${si},'down',event)">⬇️</button>
+        <button class="svc-mini save-mini" onclick="saveServiceItem(${si})">💾</button>
+        <button class="svc-mini del-mini" onclick="deleteServiceItem(${si})">🗑️</button>
+      </div>`;
+    box.appendChild(row);
+  });
+}
+function svcPosKey(e,inp){ if(e.key==='Enter'){e.preventDefault();inp.blur()} else if(e.key==='Escape'){inp.value=inp.dataset.old;inp.blur()} }
+async function svcPosBlur(si,inp){
+  const cat=DATA.find(c=>c.id===currentEditId); if(!cat) return;
+  const total=(cat.items||[]).length;
+  const oldPos=parseInt(inp.dataset.old),newPos=parseInt(inp.value);
+  if(isNaN(newPos)||newPos<1||newPos>total){ inp.value=oldPos; showToast('⚠️ Number 1 to '+total,true); return; }
+  if(newPos===oldPos) return;
+  try{
+    const r=await api('/api/admin/reorder-service',{method:'POST',body:{id:currentEditId,index:si,direction:'position',position:newPos-1}});
+    const d=await r.json();
+    if(d.ok){ await loadAll(); const c=DATA.find(x=>x.id===currentEditId); if(c) renderServices(c); showToast('✅ Position #'+newPos); }
+    else showToast('❌ '+(d.error||'Failed'),true);
+  }catch(e){ showToast('❌ Network error',true); }
+}
+async function moveService(si,dir,event){
+  if(event){event.preventDefault();event.stopPropagation()}
+  try{
+    const r=await api('/api/admin/reorder-service',{method:'POST',body:{id:currentEditId,index:si,direction:dir}});
+    const d=await r.json();
+    if(d.ok){ await loadAll(); const c=DATA.find(x=>x.id===currentEditId); if(c) renderServices(c); showToast('✅ Moved '+dir); }
+    else showToast('❌ '+(d.error||'Failed'),true);
+  }catch(e){ showToast('❌ Network error',true); }
+}
+async function saveField(field,value){
+  const cat=DATA.find(c=>c.id===currentEditId); if(!cat) return;
+  try{
+    const r=await api('/api/admin/update-field',{method:'POST',body:{id:currentEditId,field,value}});
+    if(r.ok){ cat[field]=value; showToast('✅ '+field+' saved'); if(field==='title') document.getElementById('editTitle').textContent='✏️ '+value; await loadAudit(); }
+    else showToast('❌ Failed',true);
+  }catch(e){ showToast('❌ Network error',true); }
+}
+async function saveServiceItem(si){
+  const name=document.getElementById('svc-name-'+si).value.trim(),url=document.getElementById('svc-url-'+si).value.trim();
+  if(!name||!url){ showToast('⚠️ Both fields required',true); return; }
+  try{
+    const r=await api('/api/admin/update-service',{method:'POST',body:{id:currentEditId,index:si,name,url}});
+    if(r.ok){ showToast('✅ Service '+(si+1)+' saved'); const c=DATA.find(x=>x.id===currentEditId); if(c) c.items[si]=[name,url]; await loadAudit(); }
+    else showToast('❌ Failed',true);
+  }catch(e){ showToast('❌ Network error',true); }
+}
+async function deleteServiceItem(si){
+  if(!confirm('Delete service #'+(si+1)+'?')) return;
+  try{
+    const r=await api('/api/admin/delete-service',{method:'POST',body:{id:currentEditId,index:si}});
+    if(r.ok){ showToast('🗑️ Deleted'); const c=DATA.find(x=>x.id===currentEditId); if(c) c.items.splice(si,1); renderServices(c); }
+    else showToast('❌ Failed',true);
+  }catch(e){ showToast('❌ Network error',true); }
+}
+async function addService(){
+  const name=document.getElementById('addName').value.trim(),url=document.getElementById('addUrl').value.trim();
+  if(!name||!url){ showToast('⚠️ Both fields required',true); return; }
+  try{
+    const r=await api('/api/admin/add-service',{method:'POST',body:{id:currentEditId,name,url}});
+    if(r.ok){ showToast('✅ Added'); document.getElementById('addName').value=''; document.getElementById('addUrl').value=''; const c=DATA.find(x=>x.id===currentEditId); if(c){ c.items=c.items||[]; c.items.push([name,url]); renderServices(c); } }
+    else showToast('❌ Failed',true);
+  }catch(e){ showToast('❌ Network error',true); }
+}
+async function deleteCategory(){
+  if(!confirm('Delete ENTIRE category "'+currentEditId+'"?')) return;
+  try{
+    const r=await api('/api/admin/category/'+currentEditId,{method:'DELETE'});
+    if(r.ok){ showToast('🗑️ Deleted'); setTimeout(()=>location.href='/admin',700); }
+    else showToast('❌ Failed',true);
+  }catch(e){ showToast('❌ Network error',true); }
+}
+async function createCategory(){
+  const id=document.getElementById('newId').value.trim().toLowerCase().replace(/\s+/g,'-');
+  const icon=document.getElementById('newIcon').value.trim()||'📁';
+  const title=document.getElementById('newTitle').value.trim();
+  const sub=document.getElementById('newSub').value.trim();
+  const color=document.getElementById('newColor').value;
+  const site=document.getElementById('newSite').value.trim();
+  if(!id||!title){ showToast('⚠️ ID and Title required',true); return; }
+  try{
+    const r=await api('/api/admin/category',{method:'POST',body:{id,icon,title,sub,color,site:site||'',items:[]}});
+    if(r.ok){ showToast('✅ Created'); setTimeout(()=>location.href='/admin',700); }
+    else showToast('❌ Failed',true);
+  }catch(e){ showToast('❌ Network error',true); }
+}
+
+function openPwModal(){ document.getElementById('pwModal').style.display='flex'; ['pwOld','pwNew','pwConfirm'].forEach(i=>document.getElementById(i).value=''); document.getElementById('pwMsg').style.display='none'; setTimeout(()=>document.getElementById('pwOld').focus(),100); }
+function closePwModal(){ document.getElementById('pwModal').style.display='none'; }
+function togglePw(id,b){ const i=document.getElementById(id); if(i.type==='password'){i.type='text';b.textContent='🙈'}else{i.type='password';b.textContent='👁️'} }
+function showPwMsg(m,err){ const el=document.getElementById('pwMsg'); el.style.display='block'; el.textContent=m; if(err){el.style.background='rgba(239,68,68,.15)';el.style.color='#fca5a5';el.style.border='1px solid rgba(239,68,68,.35)'}else{el.style.background='rgba(16,185,129,.15)';el.style.color='#6ee7b7';el.style.border='1px solid rgba(16,185,129,.35)'} }
+async function submitPwChange(){
+  const oldPw=document.getElementById('pwOld').value,newPw=document.getElementById('pwNew').value,cf=document.getElementById('pwConfirm').value;
+  if(!oldPw||!newPw||!cf){ showPwMsg('⚠️ सभी fields भरें',true); return; }
+  if(newPw.length<8){ showPwMsg('⚠️ कम से कम 8 अक्षर',true); return; }
+  if(newPw!==cf){ showPwMsg('⚠️ Password मेल नहीं',true); return; }
+  try{
+    const r=await api('/api/admin/change-password',{method:'POST',body:{old_password:oldPw,new_password:newPw,confirm_password:cf}});
+    const d=await r.json();
+    if(r.ok&&d.ok){ showPwMsg('✅ '+(d.message||'Password बदल गया!'),false); showToast('🔑 Password updated'); setTimeout(()=>closePwModal(),1500); }
+    else showPwMsg('❌ '+(d.error||'Failed'),true);
+  }catch(e){ showPwMsg('❌ Network error',true); }
+}
+
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closePwModal(); });
+document.getElementById('pwModal')?.addEventListener('click',e=>{ if(e.target.id==='pwModal') closePwModal(); });
+
+async function loadStats(){
+  try{
+    const r=await api('/api/stats?_='+Date.now(),{cache:'no-store'});
+    const d=await r.json();
+    const so=document.getElementById('statOnline'),sv=document.getElementById('statVisits');
+    if(so) so.textContent=d.online||0;
+    if(sv) sv.textContent=d.visits||0;
+    const st=document.getElementById('statTodayVisits'); if(st) st.textContent=d.today_visits||0;
+    updateMongoUI(!!d.mongo,null);
+  }catch(e){}
+}
+
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+const toast=document.getElementById('toast'); let toastTimer;
+function showToast(m,err){ toast.textContent=m; toast.className='toast show'+(err?' err':''); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.className='toast',2200); }
+
+async function loadPopularLinks(){
+  const el=document.getElementById('popularLinks'); if(!el)return;
+  try{const r=await api('/api/admin/popular?_='+Date.now(),{cache:'no-store'});const rows=await r.json();
+    el.innerHTML=rows.length?rows.map((x,i)=>`<div class="audit-item"><div class="audit-icon">${i+1}.</div><div class="audit-main"><div class="audit-action">${esc(x.name||'Website')} <span style="color:#34d399">${Number(x.clicks||0)} clicks</span></div><div class="audit-meta">${esc(x.category||'')} · ${esc(x.url||'')}</div></div></div>`).join(''):'<div class="empty">अभी click data उपलब्ध नहीं है।</div>';
+  }catch(e){el.innerHTML='<div class="empty">Popularity data नहीं मिल पाया।</div>';}
+}
+
+(async function init(){
+  await checkMongo();
+  await loadAll();
+  await loadAudit();
+  await loadPopularLinks();
+  loadStats();
+  setInterval(checkMongo, 15000);
+
+  const path=location.pathname;
+  if(path==='/admin/categories/new' || path==='/admin/new'){
+    document.getElementById('page-dashboard').style.display='none';
+    document.getElementById('page-new').style.display='block';
+  } else if(path.startsWith('/admin/edit/')){
+    const id=path.replace('/admin/edit/','');
+    currentEditId=id;
+    document.getElementById('page-dashboard').style.display='none';
+    document.getElementById('page-edit').style.display='block';
+    renderEdit(id);
+  } else {
+    document.getElementById('page-dashboard').style.display='block';
+  }
+})();
+</script>
+<script src="/static/script.js" defer></script>
+
+<section class="panel" id="postManagerPanel" style="margin:18px 0;padding:18px;border-radius:18px">
+  <h2 style="margin:0 0 8px">📰 Public Posts Manager</h2><p style="opacity:.72;margin-bottom:14px">Create useful original updates, keep them as drafts, or publish them. Add source and SEO details before publishing.</p>
+  <form id="postEditor" style="display:grid;gap:10px">
+    <input type="hidden" id="postOldSlug">
+    <label>Title<input id="postTitle" required maxlength="180" placeholder="Post title"></label>
+    <label>Slug<input id="postSlug" maxlength="100" placeholder="post-title-url-slug"></label>
+    <label>Category<input id="postCategory" maxlength="60" placeholder="Jobs / Education / Result / Scheme"></label>
+    <label>Short summary<textarea id="postSummary" rows="2" maxlength="500" placeholder="Brief introduction"></textarea></label>
+    <label>Full content<textarea id="postContent" rows="8" required maxlength="30000" placeholder="Write original, useful information here. Use plain text and paragraphs."></textarea></label>
+    <label>Official source URL<input id="postSource" type="url" maxlength="1000" placeholder="https://official-source.gov.in"></label>
+    <label>Author / Editor<input id="postAuthor" maxlength="80" value="Bharat Seva Link Editorial"></label>
+    <label>SEO title<input id="postSeoTitle" maxlength="180"></label>
+    <label>SEO description<textarea id="postSeoDescription" rows="2" maxlength="300"></textarea></label>
+    <label>Status<select id="postStatus"><option value="draft">Draft</option><option value="published">Publish</option><option value="archived">Archived</option></select></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="submit" class="btn">Save Post</button><button type="button" class="btn" id="postClear">Clear Form</button></div>
+    <div id="postEditorStatus" role="status" style="font-size:.85rem"></div>
+  </form>
+  <hr style="margin:18px 0;opacity:.25"><h3>Saved Posts</h3><div id="adminPostList" style="display:grid;gap:8px;margin-top:10px"></div>
+</section>
+<section class="panel" id="publicInboxPanel" style="margin:18px 0;padding:18px;border-radius:18px"><h2>📨 Contact & Link Reports</h2><p style="opacity:.72">Incoming contact messages and incorrect-link reports.</p><button type="button" class="btn" id="refreshInbox">Refresh Inbox</button><div id="adminInboxList" style="display:grid;gap:8px;margin-top:12px"></div></section>
+<script>
+(function(){
+ const $=id=>document.getElementById(id), token=CSRF;
+ const fields=['postTitle','postSlug','postCategory','postSummary','postContent','postSource','postAuthor','postSeoTitle','postSeoDescription','postStatus'];
+ function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function read(){return {title:$('postTitle').value,slug:$('postSlug').value,category:$('postCategory').value,summary:$('postSummary').value,content:$('postContent').value,source_url:$('postSource').value,author:$('postAuthor').value,seo_title:$('postSeoTitle').value,seo_description:$('postSeoDescription').value,status:$('postStatus').value}}
+ function fill(p){$('postOldSlug').value=p.slug||'';$('postTitle').value=p.title||'';$('postSlug').value=p.slug||'';$('postCategory').value=p.category||'';$('postSummary').value=p.summary||'';$('postContent').value=p.content||'';$('postSource').value=p.source_url||'';$('postAuthor').value=p.author||'Bharat Seva Link Editorial';$('postSeoTitle').value=p.seo_title||'';$('postSeoDescription').value=p.seo_description||'';$('postStatus').value=p.status||'draft';window.scrollTo({top:$('postManagerPanel').offsetTop-20,behavior:'smooth'})}
+ async function api(url,method='GET',body){const opts={method,headers:{'Content-Type':'application/json'}};if(method!=='GET')opts.headers['X-CSRF-Token']=token;if(body)opts.body=JSON.stringify(body);const r=await fetch(url,opts);let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Error(d.error||'Request failed');return d}
+ async function posts(){try{const d=await api('/api/admin/posts');$('adminPostList').innerHTML=(d.posts||[]).map(p=>`<div style="padding:12px;border:1px solid #64748b33;border-radius:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><strong>${safe(p.title)}</strong><div style="font-size:.75rem;opacity:.75">${safe(p.status)} · /posts/${safe(p.slug)}</div></div><div style="display:flex;gap:6px"><button type="button" class="btn post-edit" data-slug="${safe(p.slug)}">Edit</button><button type="button" class="btn post-delete" data-slug="${safe(p.slug)}">Archive</button></div></div>`).join('')||'<p>No posts yet.</p>';document.querySelectorAll('.post-edit').forEach(b=>b.onclick=()=>fill((d.posts||[]).find(p=>p.slug===b.dataset.slug)));document.querySelectorAll('.post-delete').forEach(b=>b.onclick=async()=>{if(confirm('Archive this post? It will be hidden from public pages but can be restored by editing it.')){try{await api('/api/admin/posts/'+encodeURIComponent(b.dataset.slug),'DELETE');posts()}catch(e){alert(e.message)}}})}catch(e){$('adminPostList').textContent=e.message}}
+ $('postEditor').onsubmit=async e=>{e.preventDefault();$('postEditorStatus').textContent='Saving…';const data=read(),old=$('postOldSlug').value;try{const d=old?await api('/api/admin/posts/'+encodeURIComponent(old),'PUT',data):await api('/api/admin/posts','POST',data);$('postEditorStatus').textContent='Saved successfully';$('postOldSlug').value=d.post.slug;posts()}catch(err){$('postEditorStatus').textContent=err.message}};
+ $('postClear').onclick=()=>{fields.forEach(id=>$(id).value='');$('postOldSlug').value='';$('postAuthor').value='Bharat Seva Link Editorial';$('postStatus').value='draft';$('postEditorStatus').textContent=''};
+ async function inbox(){try{const d=await api('/api/admin/inbox');const all=[...(d.messages||[]).map(x=>({...x,type:'contact_messages'})),...(d.reports||[]).map(x=>({...x,type:'link_reports'}))];$('adminInboxList').innerHTML=all.map(x=>`<div style="border:1px solid #64748b33;padding:12px;border-radius:12px"><strong>${safe(x.type==='contact_messages'?'Contact message':'Link report')}</strong> · ${safe(x.status||'new')}<p>${safe(x.name||x.link||'')}</p><p>${safe(x.subject||x.details||x.message||'')}</p><small>${safe(x.email||'')} ${safe(x.created_at||'')}</small><div style="margin-top:8px"><select class="inbox-status" data-type="${safe(x.type)}" data-id="${safe(x.id)}"><option ${x.status==='new'?'selected':''}>new</option><option ${x.status==='reviewed'?'selected':''}>reviewed</option><option ${x.status==='resolved'?'selected':''}>resolved</option></select><button type="button" class="btn inbox-update" data-type="${safe(x.type)}" data-id="${safe(x.id)}">Update</button></div></div>`).join('')||'<p>No messages or reports.</p>';document.querySelectorAll('.inbox-update').forEach(b=>b.onclick=async()=>{const sel=document.querySelector(`.inbox-status[data-id="${b.dataset.id}"]`);try{await api('/api/admin/inbox/status','POST',{type:b.dataset.type,id:b.dataset.id,status:sel.value});inbox()}catch(e){alert(e.message)}})}catch(e){$('adminInboxList').textContent=e.message}}
+ $('refreshInbox').onclick=inbox;posts();inbox();
+})();
+</script>
+
+</body></html>

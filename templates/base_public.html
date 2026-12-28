@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{ description|default('Bharat Seva Link is an independent information portal for useful public services, education, jobs and digital resources.') }}">
+  <meta property="og:title" content="{{ title|default('Bharat Seva Link') }}"><meta property="og:description" content="{{ description|default('Useful public information and digital resources in one place.') }}"><meta property="og:type" content="website"><link rel="canonical" href="{{ canonical_url }}"><link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#f5f8fc"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="manifest" href="/static/manifest.webmanifest"><link rel="stylesheet" href="/static/style.css">
+  <title>{{ title|default('Bharat Seva Link') }}</title>
+  {% if adsense_client_id %}<meta name="google-adsense-account" content="{{ adsense_client_id }}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense_client_id }}" crossorigin="anonymous"></script>{% endif %}
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="public-page">
+  <header class="public-header"><a class="public-brand" href="/"><span class="public-logo">🇮🇳</span><span><strong>Bharat Seva Link</strong><small>Useful information, in one place</small></span></a><button class="menu-toggle" aria-label="Open menu" aria-expanded="false" onclick="togglePublicMenu()">☰</button></header>
+  <nav class="public-menu" id="publicMenu" hidden><a href="/">Home</a><a href="/posts">Latest Updates</a><a href="/about">About Us</a><a href="/editorial-policy">Editorial Policy</a><a href="/contact">Contact Us</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a><a href="/terms">Terms & Conditions</a><a href="/report-link">Report Incorrect Link</a></nav>
+  <main class="public-main">{% block content %}{% endblock %}</main>
+  <footer class="public-footer"><strong>Bharat Seva Link</strong><p>Independent information portal to help discover useful services, official links and public resources.</p><div class="footer-links"><a href="/">Home</a><a href="/posts">Updates</a><a href="/about">About</a><a href="/editorial-policy">Editorial Policy</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/disclaimer">Disclaimer</a><a href="/terms">Terms</a><a href="/report-link">Report Link</a></div><small>Independent information platform. Not a government website or department.</small><small>© {{ current_year }} Bharat Seva Link</small></footer>
+  <script>function togglePublicMenu(){const m=document.getElementById('publicMenu'),b=document.querySelector('.menu-toggle');const open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'✕':'☰'}document.addEventListener('click',e=>{const m=document.getElementById('publicMenu'),b=document.querySelector('.menu-toggle');if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target)){m.hidden=true;b.textContent='☰';b.setAttribute('aria-expanded','false')}})</script>
+</body></html>

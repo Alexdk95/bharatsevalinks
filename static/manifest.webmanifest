@@ -1,0 +1,14 @@
+{
+  "name": "Bharat Seva Link",
+  "short_name": "Bharat Seva",
+  "description": "Independent portal for useful public services, jobs, education and digital resources.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#1766d1",
+  "lang": "hi",
+  "icons": [
+    { "src": "/static/images/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
